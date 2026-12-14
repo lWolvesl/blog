@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b1120"/>
+      <stop offset="55%" stop-color="#111c36"/>
+      <stop offset="100%" stop-color="#0f2942"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="blockHit" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.85"/>
+    </linearGradient>
+    <linearGradient id="blockMiss" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#1e293b" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="600" fill="url(#bg)"/>
+  <g opacity="0.12" stroke="#94a3b8" stroke-width="1">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="240" x2="1200" y2="240"/>
+    <line x1="0" y1="360" x2="1200" y2="360"/>
+    <line x1="0" y1="480" x2="1200" y2="480"/>
+    <line x1="200" y1="0" x2="200" y2="600"/>
+    <line x1="400" y1="0" x2="400" y2="600"/>
+    <line x1="600" y1="0" x2="600" y2="600"/>
+    <line x1="800" y1="0" x2="800" y2="600"/>
+    <line x1="1000" y1="0" x2="1000" y2="600"/>
+  </g>
+  <rect x="84" y="76" width="198" height="36" rx="18" fill="#0ea5e9" fill-opacity="0.18" stroke="#38bdf8" stroke-opacity="0.5"/>
+  <text x="183" y="100" text-anchor="middle" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="600">KV PREFIX CACHE</text>
+  <text x="84" y="182" fill="#f8fafc" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="52" font-weight="700">LLM Prompt Caching 实测</text>
+  <text x="84" y="232" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="25">128-Token 块粒度 · 起效阈值 · 会话键相关性 · Agent 前缀优化</text>
+  <!-- Cache block visualization -->
+  <g transform="translate(84, 295)">
+    <text x="0" y="-14" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">PREFIX BLOCKS (128 TOKENS / BLOCK)</text>
+    <rect x="0" y="0" width="160" height="84" rx="12" fill="url(#blockHit)"/>
+    <text x="80" y="38" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Block 1</text>
+    <text x="80" y="64" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">128 tok · HIT</text>
+
+    <rect x="176" y="0" width="160" height="84" rx="12" fill="url(#blockHit)"/>
+    <text x="256" y="38" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Block 2</text>
+    <text x="256" y="64" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">256 tok · HIT</text>
+
+    <rect x="352" y="0" width="160" height="84" rx="12" fill="url(#blockHit)"/>
+    <text x="432" y="38" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Block 3</text>
+    <text x="432" y="64" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">384 tok · HIT</text>
+
+    <rect x="528" y="0" width="160" height="84" rx="12" fill="url(#blockHit)"/>
+    <text x="608" y="38" text-anchor="middle" fill="#ecfdf5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Block 4</text>
+    <text x="608" y="64" text-anchor="middle" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">512 tok · HIT</text>
+
+    <rect x="704" y="0" width="328" height="84" rx="12" fill="url(#blockMiss)" stroke="#38bdf8" stroke-opacity="0.45" stroke-dasharray="6 5"/>
+    <text x="868" y="38" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="600">Append-Only Dynamic Tail</text>
+    <text x="868" y="64" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">New Observation / Current Diff / Turn Input</text>
+  </g>
+  <!-- Bottom metrics bar -->
+  <g transform="translate(84, 438)">
+    <rect x="0" y="0" width="320" height="92" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#334155"/>
+    <text x="24" y="34" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">MIN TRIGGER (FIXED TEMPLATE)</text>
+    <text x="24" y="70" fill="#34d399" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700">266 tok → 128</text>
+
+    <rect x="356" y="0" width="320" height="92" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#334155"/>
+    <text x="380" y="34" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">STEP GRANULARITY</text>
+    <text x="380" y="70" fill="#38bdf8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="30" font-weight="700">+128 tokens</text>
+
+    <rect x="712" y="0" width="320" height="92" rx="14" fill="#0f172a" fill-opacity="0.82" stroke="#334155"/>
+    <text x="736" y="34" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">SESSION / CACHE KEY</text>
+    <text x="736" y="70" fill="#f8fafc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="26" font-weight="700">Prefix-Only Match</text>
+  </g>
+</svg>

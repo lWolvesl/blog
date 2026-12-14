@@ -1,6 +1,6 @@
 ---
 title: 'Daily'
-pubDate: 2000-09-01
+pubDate: 2001-01-01
 description: 'Daily'
 heroImage: 'https://i.wolves.top/picgo/202511120000.png'
 ---
